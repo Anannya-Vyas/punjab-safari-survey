@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Punjab's Secret Safari Survey</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap');
+    *, *::before, *::after { box-sizing: border-box; font-family: 'Outfit', sans-serif; }
+    html, body { margin: 0; padding: 0; min-height: 100%; }
+    body { background: linear-gradient(160deg, #c8f0d8 0%, #a8dfc0 30%, #8fd4b0 60%, #b2e8c8 100%); background-attachment: fixed; }
+
+    .jungle-bg { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+    .tree { position: absolute; font-size: 4rem; opacity: 0.11; animation: sway 5s ease-in-out infinite; }
+    .tree:nth-child(1){top:2%;left:1%;animation-delay:0s}
+    .tree:nth-child(2){top:12%;right:2%;font-size:5rem;animation-delay:1s}
+    .tree:nth-child(3){top:30%;left:0.5%;font-size:3.5rem;animation-delay:2s}
+    .tree:nth-child(4){top:50%;right:1%;font-size:4.5rem;animation-delay:0.5s}
+    .tree:nth-child(5){top:68%;left:2%;font-size:3rem;animation-delay:1.5s}
+    .tree:nth-child(6){bottom:8%;right:3%;font-size:4rem;animation-delay:2.5s}
+    .tree:nth-child(7){bottom:2%;left:4%;font-size:3.5rem;animation-delay:0.8s}
+    @keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+
+    .page-wrapper { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; padding: 28px 16px 56px; }
+
+    /* Header */
+    .header { text-align: center; margin-bottom: 28px; }
+    .header-icons { display: flex; justify-content: center; gap: 14px; margin-bottom: 14px; flex-wrap: wrap; }
+    .icon-float { font-size: 2rem; display: inline-block; animation: floatY 3s ease-in-out infinite; }
+    .icon-float:nth-child(2){animation-delay:.4s}.icon-float:nth-child(3){animation-delay:.8s}
+    .icon-float:nth-child(4){animation-delay:1.2s}.icon-float:nth-child(5){animation-delay:1.6s}
+    @keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+    .header h1 { font-size: clamp(1.9rem, 6vw, 2.9rem); font-weight: 800; color: #145228; margin: 0 0 6px; letter-spacing: -1px; text-shadow: 0 2px 12px rgba(20,82,40,.15); }
+    .header p { font-size: .95rem; color: #2d7a40; font-weight: 500; margin: 0; }
+
+    /* Progress */
+    .progress-card { background: rgba(255,255,255,.55); backdrop-filter: blur(10px); border-radius: 16px; padding: 16px 20px; margin-bottom: 20px; box-shadow: 0 4px 16px rgba(20,82,40,.1); }
+    .progress-track { height: 8px; background: rgba(112,195,75,.2); border-radius: 4px; overflow: hidden; margin-bottom: 8px; }
+    .progress-bar { height: 100%; background: linear-gradient(90deg,#5aa83a,#a8dd5f); border-radius: 4px; width: 0%; transition: width .5s cubic-bezier(.4,0,.2,1); box-shadow: 0 0 8px rgba(112,195,75,.5); }
+    .progress-label { font-size: .82rem; font-weight: 600; color: #2d7a40; text-align: center; }
+
+    /* Cards */
+    .card { background: rgba(255,255,255,.62); backdrop-filter: blur(10px); border-radius: 16px; padding: 22px 22px 18px; margin-bottom: 14px; box-shadow: 0 4px 20px rgba(20,82,40,.08); border-left: 4px solid #70c34b; transition: transform .2s, box-shadow .2s; }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(20,82,40,.14); }
+    .card-title { font-size: .98rem; font-weight: 700; color: #145228; margin: 0 0 16px; display: flex; align-items: flex-start; gap: 10px; line-height: 1.45; }
+    .q-icon { font-size: 1.35rem; flex-shrink: 0; margin-top: 1px; }
+    .q-num { font-size: .75rem; font-weight: 800; color: #70c34b; background: rgba(112,195,75,.15); border-radius: 6px; padding: 2px 7px; flex-shrink: 0; margin-top: 3px; }
+    .section-heading { font-size: 1.05rem; font-weight: 700; color: #145228; margin: 0 0 18px; }
+
+    /* Inputs */
+    .field-label { display: block; font-size: .83rem; font-weight: 600; color: #2d7a40; margin-bottom: 5px; }
+    .text-input, .select-input { width: 100%; padding: 11px 15px; border-radius: 10px; border: 2px solid #a8dd5f; background: rgba(255,255,255,.8); color: #145228; font-size: .93rem; font-family: 'Outfit',sans-serif; transition: border-color .2s, box-shadow .2s; outline: none; }
+    .text-input:focus, .select-input:focus { border-color: #70c34b; box-shadow: 0 0 0 3px rgba(112,195,75,.2); }
+    .text-input.error, .select-input.error { border-color: #e05252 !important; box-shadow: 0 0 0 3px rgba(224,82,82,.15) !important; }
+
+    /* Radio */
+    .radio-group { display: flex; flex-direction: column; gap: 7px; }
+    .radio-label { display: flex; align-items: center; gap: 11px; padding: 11px 13px; border-radius: 10px; cursor: pointer; transition: background .2s, transform .2s; border: 2px solid transparent; }
+    .radio-label:hover { background: rgba(112,195,75,.12); transform: translateX(3px); }
+    .radio-label input[type="radio"] { appearance: none; width: 20px; height: 20px; flex-shrink: 0; border: 2.5px solid #70c34b; border-radius: 50%; cursor: pointer; transition: all .25s; }
+    .radio-label input[type="radio"]:checked { background: radial-gradient(circle,#fff 34%,#70c34b 34%); border-color: #5aa83a; box-shadow: 0 0 0 3px rgba(112,195,75,.25); }
+    .radio-label.selected { background: rgba(112,195,75,.14); border-color: rgba(112,195,75,.35); }
+    .radio-text { font-size: .92rem; color: #1e6633; font-weight: 500; }
+
+    /* Errors */
+    .field-error { font-size: .78rem; color: #c0392b; font-weight: 600; margin-top: 5px; display: none; }
+    .field-error.visible { display: block; }
+    .field-group { margin-bottom: 14px; }
+    .field-group:last-child { margin-bottom: 0; }
+
+    /* Submit */
+    .submit-wrap { text-align: center; padding: 22px 0 6px; }
+    .btn-submit { display: inline-flex; align-items: center; gap: 10px; padding: 14px 42px; border-radius: 14px; border: none; cursor: pointer; font-size: 1rem; font-weight: 700; color: #fff; font-family: 'Outfit',sans-serif; background: linear-gradient(135deg,#5aa83a,#70c34b); box-shadow: 0 6px 20px rgba(90,168,58,.4); transition: transform .25s cubic-bezier(.4,0,.2,1), box-shadow .25s; }
+    .btn-submit:hover:not(:disabled){transform:translateY(-3px);box-shadow:0 12px 28px rgba(90,168,58,.5)}
+    .btn-submit:active:not(:disabled){transform:translateY(0)}
+    .btn-submit:disabled{opacity:.65;cursor:not-allowed}
+    .submit-hint { margin-top: 9px; font-size: .83rem; color: #2d7a40; }
+
+    /* Notification */
+    #notif { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px); min-width: 260px; max-width: 90vw; padding: 13px 20px; border-radius: 14px; display: flex; align-items: center; gap: 10px; font-size: .93rem; font-weight: 600; box-shadow: 0 8px 28px rgba(0,0,0,.18); opacity: 0; pointer-events: none; transition: opacity .3s ease, transform .3s ease; z-index: 999; }
+    #notif.notif-success { background: linear-gradient(135deg,#5aa83a,#70c34b); color: #fff; opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+    #notif.notif-error   { background: linear-gradient(135deg,#c0392b,#e05252); color: #fff; opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+
+    /* Success screen */
+    #success-screen { display: none; text-align: center; padding: 48px 24px; background: rgba(255,255,255,.65); backdrop-filter: blur(10px); border-radius: 20px; border: 2px solid rgba(112,195,75,.3); box-shadow: 0 8px 32px rgba(20,82,40,.12); }
+    #success-screen.show { display: block; animation: fadeIn .5s ease; }
+    .success-icon { font-size: 3.8rem; margin-bottom: 14px; display: block; animation: bounce .8s ease; }
+    @keyframes bounce{0%,100%{transform:scale(1)}40%{transform:scale(1.3)}70%{transform:scale(.9)}}
+    #success-screen h2 { font-size: 1.75rem; font-weight: 800; color: #145228; margin: 0 0 10px; }
+    #success-screen p { color: #2d7a40; font-size: .97rem; margin: 0 0 22px; line-height: 1.6; }
+    .btn-retake { display: inline-flex; align-items: center; gap: 8px; padding: 11px 26px; border-radius: 12px; border: 2px solid #70c34b; cursor: pointer; font-size: .93rem; font-weight: 700; color: #145228; background: rgba(112,195,75,.15); font-family: 'Outfit',sans-serif; transition: background .2s; }
+    .btn-retake:hover { background: rgba(112,195,75,.3); }
+    @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+  </style>
+</head>
+<body>
+
+  <div class="jungle-bg">
+    <div class="tree">🌲</div><div class="tree">🌳</div><div class="tree">🌴</div>
+    <div class="tree">🌲</div><div class="tree">🌳</div><div class="tree">🌴</div>
+    <div class="tree">🌿</div>
+  </div>
+
+  <div class="page-wrapper">
+
+    <div class="header">
+      <div class="header-icons">
+        <span class="icon-float">🦢</span>
+        <span class="icon-float">🦅</span>
+        <span class="icon-float">🌿</span>
+        <span class="icon-float">🦌</span>
+        <span class="icon-float">🐬</span>
+      </div>
+      <h1>Punjab's Secret Safari</h1>
+      <p>Help us discover Punjab's hidden wild side &nbsp;🌍</p>
+    </div>
+
+    <div class="progress-card" id="progress-card">
+      <div class="progress-track"><div class="progress-bar" id="progress-bar"></div></div>
+      <div class="progress-label" id="progress-label">Fill in your details to begin 🌱</div>
+    </div>
+
+    <form id="survey-form" novalidate>
+
+      <!-- About you — once -->
+      <div class="card">
+        <div class="section-heading">Tell us about yourself 👋</div>
+        <div class="field-group">
+          <label class="field-label" for="username">Your Name</label>
+          <input class="text-input" type="text" id="username" name="username" placeholder="What's your name?" autocomplete="off">
+          <div class="field-error" id="err-username">Please enter your name 🌿</div>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="activity">What are you currently doing?</label>
+          <select class="select-input" id="activity" name="activity">
+            <option value="">Select an option...</option>
+            <option value="Student">🎓 Student</option>
+            <option value="Working Professional">💼 Working Professional</option>
+            <option value="Self-Employed">🚀 Self-Employed</option>
+            <option value="Retired">🏖️ Retired</option>
+            <option value="Homemaker">🏠 Homemaker</option>
+            <option value="Other">✨ Other</option>
+          </select>
+          <div class="field-error" id="err-activity">Please select an option 🌿</div>
+        </div>
+      </div>
+
+      <!-- Q1 -->
+      <div class="card">
+        <div class="card-title"><span class="q-num">Q1</span><span class="q-icon">🦢</span><span>Did you know Punjab has "International Guests" from Siberia every winter?</span></div>
+        <div class="radio-group" id="rg-q1">
+          <label class="radio-label"><input type="radio" name="q1" value="No way! Who?"><span class="radio-text">No way! Who?</span></label>
+          <label class="radio-label"><input type="radio" name="q1" value="I've seen them at Harike!"><span class="radio-text">I've seen them at Harike!</span></label>
+          <label class="radio-label"><input type="radio" name="q1" value="Never heard of it."><span class="radio-text">Never heard of it.</span></label>
+        </div>
+        <div class="field-error" id="err-q1">Please pick an answer 🌿</div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="card">
+        <div class="card-title"><span class="q-num">Q2</span><span class="q-icon">🚜</span><span>Can you imagine a Wildlife Sanctuary with NO fences or gates?</span></div>
+        <div class="radio-group" id="rg-q2">
+          <label class="radio-label"><input type="radio" name="q2" value="Sounds impossible!"><span class="radio-text">Sounds impossible!</span></label>
+          <label class="radio-label"><input type="radio" name="q2" value="Oh, you mean Abohar?"><span class="radio-text">Oh, you mean Abohar?</span></label>
+          <label class="radio-label"><input type="radio" name="q2" value="Is that even safe?"><span class="radio-text">Is that even safe?</span></label>
+        </div>
+        <div class="field-error" id="err-q2">Please pick an answer 🌿</div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="card">
+        <div class="card-title"><span class="q-num">Q3</span><span class="q-icon">🐬</span><span>If you could see a real River Dolphin in Punjab, would you go?</span></div>
+        <div class="radio-group" id="rg-q3">
+          <label class="radio-label"><input type="radio" name="q3" value="Packing my bags now!"><span class="radio-text">Packing my bags now!</span></label>
+          <label class="radio-label"><input type="radio" name="q3" value="Only if it's instagrammable."><span class="radio-text">Only if it's instagrammable.</span></label>
+          <label class="radio-label"><input type="radio" name="q3" value="I didn't know we had dolphins."><span class="radio-text">I didn't know we had dolphins.</span></label>
+        </div>
+        <div class="field-error" id="err-q3">Please pick an answer 🌿</div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="card">
+        <div class="card-title"><span class="q-num">Q4</span><span class="q-icon">🛑</span><span>Why haven't you visited these spots yet?</span></div>
+        <div class="radio-group" id="rg-q4">
+          <label class="radio-label"><input type="radio" name="q4" value="No idea they existed."><span class="radio-text">No idea they existed.</span></label>
+          <label class="radio-label"><input type="radio" name="q4" value="No good hotels or snacks there."><span class="radio-text">No good hotels or snacks there.</span></label>
+          <label class="radio-label"><input type="radio" name="q4" value="Too far from the city."><span class="radio-text">Too far from the city.</span></label>
+        </div>
+        <div class="field-error" id="err-q4">Please pick an answer 🌿</div>
+      </div>
+
+      <!-- Q5 -->
+      <div class="card">
+        <div class="card-title"><span class="q-num">Q5</span><span class="q-icon">✨</span><span>Which "Nature Vibe" do you prefer?</span></div>
+        <div class="radio-group" id="rg-q5">
+          <label class="radio-label"><input type="radio" name="q5" value="Adventure: Boat safaris & bird watching"><span class="radio-text">Adventure: Boat safaris &amp; bird watching</span></label>
+          <label class="radio-label"><input type="radio" name="q5" value="Culture: Staying in a village with the Bishnoi tribe"><span class="radio-text">Culture: Staying in a village with the Bishnoi tribe</span></label>
+          <label class="radio-label"><input type="radio" name="q5" value="Peace: Quiet sunset by the water"><span class="radio-text">Peace: Quiet sunset by the water</span></label>
+        </div>
+        <div class="field-error" id="err-q5">Please pick an answer 🌿</div>
+      </div>
+
+      <!-- Q6 -->
+      <div class="card">
+        <div class="card-title"><span class="q-num">Q6</span><span class="q-icon">🦌</span><span>Ever seen a wild Blackbuck (Kala Hiran) jumping in a farm?</span></div>
+        <div class="radio-group" id="rg-q6">
+          <label class="radio-label"><input type="radio" name="q6" value="Only in movies!"><span class="radio-text">Only in movies!</span></label>
+          <label class="radio-label"><input type="radio" name="q6" value="I wish."><span class="radio-text">I wish.</span></label>
+          <label class="radio-label"><input type="radio" name="q6" value="Is that Punjab's animal?"><span class="radio-text">Is that Punjab's animal?</span></label>
+        </div>
+        <div class="field-error" id="err-q6">Please pick an answer 🌿</div>
+      </div>
+
+      <!-- Q7 -->
+      <div class="card">
+        <div class="card-title"><span class="q-num">Q7</span><span class="q-icon">🏡</span><span>Would you spend a weekend in a "Pind" (Village) with fresh air and no traffic?</span></div>
+        <div class="radio-group" id="rg-q7">
+          <label class="radio-label"><input type="radio" name="q7" value="100% Yes!"><span class="radio-text">100% Yes!</span></label>
+          <label class="radio-label"><input type="radio" name="q7" value="Maybe for a day."><span class="radio-text">Maybe for a day.</span></label>
+          <label class="radio-label"><input type="radio" name="q7" value="I prefer city life."><span class="radio-text">I prefer city life.</span></label>
+        </div>
+        <div class="field-error" id="err-q7">Please pick an answer 🌿</div>
+      </div>
+
+      <!-- Q8 -->
+      <div class="card">
+        <div class="card-title"><span class="q-num">Q8</span><span class="q-icon">🛶</span><span>If you could take a boat ride to see a real Dolphin in Punjab, would you go?</span></div>
+        <div class="radio-group" id="rg-q8">
+          <label class="radio-label"><input type="radio" name="q8" value="Wait, we have Dolphins?!"><span class="radio-text">Wait, we have Dolphins?!</span></label>
+          <label class="radio-label"><input type="radio" name="q8" value="Yes, sounds like fun!"><span class="radio-text">Yes, sounds like fun!</span></label>
+          <label class="radio-label"><input type="radio" name="q8" value="I'm scared of water."><span class="radio-text">I'm scared of water.</span></label>
+        </div>
+        <div class="field-error" id="err-q8">Please pick an answer 🌿</div>
+      </div>
+
+      <!-- Q9 -->
+      <div class="card">
+        <div class="card-title"><span class="q-num">Q9</span><span class="q-icon">🚽</span><span>Do you think we should have better parks and toilets near our lakes?</span></div>
+        <div class="radio-group" id="rg-q9">
+          <label class="radio-label"><input type="radio" name="q9" value="Yes, that's why I don't go."><span class="radio-text">Yes, that's why I don't go.</span></label>
+          <label class="radio-label"><input type="radio" name="q9" value="It's okay for me."><span class="radio-text">It's okay for me.</span></label>
+          <label class="radio-label"><input type="radio" name="q9" value="Just keep it clean!"><span class="radio-text">Just keep it clean!</span></label>
+        </div>
+        <div class="field-error" id="err-q9">Please pick an answer 🌿</div>
+      </div>
+
+      <!-- Q10 -->
+      <div class="card">
+        <div class="card-title"><span class="q-num">Q10</span><span class="q-icon">🪙</span><span>Would you pay a small fee to help save Punjab's birds?</span></div>
+        <div class="radio-group" id="rg-q10">
+          <label class="radio-label"><input type="radio" name="q10" value="Happy to help!"><span class="radio-text">Happy to help!</span></label>
+          <label class="radio-label"><input type="radio" name="q10" value="If the money is used well."><span class="radio-text">If the money is used well.</span></label>
+          <label class="radio-label"><input type="radio" name="q10" value="Nature should be free."><span class="radio-text">Nature should be free.</span></label>
+        </div>
+        <div class="field-error" id="err-q10">Please pick an answer 🌿</div>
+      </div>
+
+      <!-- Q11 -->
+      <div class="card">
+        <div class="card-title"><span class="q-num">Q11</span><span class="q-icon">🗣️</span><span>Have you ever heard of "Harike" or "Abohar" from your friends?</span></div>
+        <div class="radio-group" id="rg-q11">
+          <label class="radio-label"><input type="radio" name="q11" value="Never heard of them."><span class="radio-text">Never heard of them.</span></label>
+          <label class="radio-label"><input type="radio" name="q11" value="Heard the names, never went."><span class="radio-text">Heard the names, never went.</span></label>
+          <label class="radio-label"><input type="radio" name="q11" value="Yes, my friends went there!"><span class="radio-text">Yes, my friends went there!</span></label>
+        </div>
+        <div class="field-error" id="err-q11">Please pick an answer 🌿</div>
+      </div>
+
+      <!-- Q12 -->
+      <div class="card">
+        <div class="card-title"><span class="q-num">Q12</span><span class="q-icon">📸</span><span>If a guide showed you "Secret Spots" for a great sunset photo, would you visit?</span></div>
+        <div class="radio-group" id="rg-q12">
+          <label class="radio-label"><input type="radio" name="q12" value="My Instagram needs this!"><span class="radio-text">My Instagram needs this!</span></label>
+          <label class="radio-label"><input type="radio" name="q12" value="Yes, for the memories."><span class="radio-text">Yes, for the memories.</span></label>
+          <label class="radio-label"><input type="radio" name="q12" value="Not really into photos."><span class="radio-text">Not really into photos.</span></label>
+        </div>
+        <div class="field-error" id="err-q12">Please pick an answer 🌿</div>
+      </div>
+
+      <div class="submit-wrap">
+        <button type="submit" class="btn-submit" id="submit-btn">
+          <span id="btn-icon">🌿</span>
+          <span id="btn-text">Submit Survey</span>
+        </button>
+        <div class="submit-hint">12 quick questions — your answers matter 🌿</div>
+      </div>
+
+    </form>
+
+    <div id="success-screen">
+      <span class="success-icon">🎉</span>
+      <h2>Safari Complete!</h2>
+      <p>Thank you for exploring Punjab's wild side with us.<br>Your voice helps protect these amazing spaces. 🌿</p>
+      <button class="btn-retake" onclick="resetSurvey()">🔄 Take it again</button>
+    </div>
+
+  </div>
+
+  <div id="notif"><span id="notif-icon"></span><span id="notif-text"></span></div>
+
+  <script>
+    // ─────────────────────────────────────────────────────────────
+    // STEP 1: Paste your Google Apps Script Web App URL below
+    // ─────────────────────────────────────────────────────────────
+    const SHEET_URL = "https://script.google.com/macros/s/AKfycbyABzTN8atHMiTvIdDmnjc5Rj7mB7hLUJ6SyQv8Poy213SC-vsANUyM_FsbTQT2O5to_w/exec";
+
+    let submitting = false;
+    let notifTimer = null;
+    const QUESTIONS = ['q1','q2','q3','q4','q5','q6','q7','q8','q9','q10','q11','q12'];
+
+    function showNotif(type, message, duration) {
+      const el = document.getElementById('notif');
+      if (notifTimer) { clearTimeout(notifTimer); el.className = ''; }
+      document.getElementById('notif-icon').textContent = type === 'success' ? '✅' : '⚠️';
+      document.getElementById('notif-text').textContent = message;
+      requestAnimationFrame(() => {
+        el.className = type === 'success' ? 'notif-success' : 'notif-error';
+        notifTimer = setTimeout(() => { el.className = ''; }, duration || 3500);
+      });
+    }
+
+    function updateProgress() {
+      const answered = QUESTIONS.filter(q => document.querySelector(`input[name="${q}"]:checked`)).length;
+      const pct = (answered / QUESTIONS.length) * 100;
+      document.getElementById('progress-bar').style.width = pct + '%';
+      if (answered === 0) {
+        document.getElementById('progress-label').textContent = 'Fill in your details to begin 🌱';
+      } else if (answered < QUESTIONS.length) {
+        document.getElementById('progress-label').textContent = `${answered} of ${QUESTIONS.length} questions answered 🌿`;
+      } else {
+        document.getElementById('progress-label').textContent = 'All done! Ready to submit 🎉';
+      }
+      QUESTIONS.forEach(q => {
+        document.querySelectorAll(`input[name="${q}"]`).forEach(r => {
+          r.closest('.radio-label').classList.toggle('selected', r.checked);
+        });
+      });
+    }
+
+    document.getElementById('survey-form').addEventListener('change', updateProgress);
+
+    function validate() {
+      let ok = true;
+      const username = document.getElementById('username').value.trim();
+      if (!username) {
+        document.getElementById('username').classList.add('error');
+        document.getElementById('err-username').classList.add('visible');
+        ok = false;
+      }
+      const activity = document.getElementById('activity').value;
+      if (!activity) {
+        document.getElementById('activity').classList.add('error');
+        document.getElementById('err-activity').classList.add('visible');
+        ok = false;
+      }
+      QUESTIONS.forEach(q => {
+        if (!document.querySelector(`input[name="${q}"]:checked`)) {
+          document.getElementById(`err-${q}`).classList.add('visible');
+          document.getElementById(`rg-${q}`).style.outline = '1px solid rgba(224,82,82,.4)';
+          document.getElementById(`rg-${q}`).style.borderRadius = '10px';
+          ok = false;
+        }
+      });
+      return ok;
+    }
+
+    document.getElementById('username').addEventListener('input', () => {
+      document.getElementById('username').classList.remove('error');
+      document.getElementById('err-username').classList.remove('visible');
+    });
+    document.getElementById('activity').addEventListener('change', () => {
+      document.getElementById('activity').classList.remove('error');
+      document.getElementById('err-activity').classList.remove('visible');
+    });
+    QUESTIONS.forEach(q => {
+      document.querySelectorAll(`input[name="${q}"]`).forEach(r => {
+        r.addEventListener('change', () => {
+          document.getElementById(`err-${q}`).classList.remove('visible');
+          document.getElementById(`rg-${q}`).style.outline = '';
+        });
+      });
+    });
+
+    document.getElementById('survey-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (submitting) return;
+      if (!validate()) {
+        const firstErr = document.querySelector('.field-error.visible');
+        if (firstErr) firstErr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      submitting = true;
+      const btn = document.getElementById('submit-btn');
+      btn.disabled = true;
+      document.getElementById('btn-icon').textContent = '⏳';
+      document.getElementById('btn-text').textContent = 'Submitting...';
+
+      const payload = {
+        username: document.getElementById('username').value.trim(),
+        current_activity: document.getElementById('activity').value,
+        submitted_at: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })
+      };
+      QUESTIONS.forEach(q => { payload[q] = document.querySelector(`input[name="${q}"]:checked`).value; });
+
+      if (!SHEET_URL) {
+        showNotif('error', '⚙️ No Sheet URL set yet — follow the setup instructions!', 5000);
+        btn.disabled = false;
+        document.getElementById('btn-icon').textContent = '🌿';
+        document.getElementById('btn-text').textContent = 'Submit Survey';
+        submitting = false;
+        return;
+      }
+
+      let success = false;
+      try {
+        const res = await fetch(SHEET_URL, {
+          method: 'POST',
+          body: JSON.stringify(payload)
+        });
+        const json = await res.json();
+        success = json.status === 'success';
+      } catch(_) { success = false; }
+
+      btn.disabled = false;
+      document.getElementById('btn-icon').textContent = '🌿';
+      document.getElementById('btn-text').textContent = 'Submit Survey';
+      submitting = false;
+
+      if (success) {
+        document.getElementById('survey-form').style.display = 'none';
+        document.getElementById('progress-card').style.display = 'none';
+        document.getElementById('success-screen').classList.add('show');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        showNotif('error', 'Something went wrong. Please try again.', 4000);
+      }
+    });
+
+    window.resetSurvey = function() {
+      document.getElementById('survey-form').reset();
+      document.getElementById('survey-form').style.display = '';
+      document.getElementById('progress-card').style.display = '';
+      document.getElementById('success-screen').classList.remove('show');
+      document.querySelectorAll('.field-error').forEach(el => el.classList.remove('visible'));
+      document.querySelectorAll('.text-input, .select-input').forEach(el => el.classList.remove('error'));
+      QUESTIONS.forEach(q => { document.getElementById(`rg-${q}`).style.outline = ''; });
+      document.querySelectorAll('.radio-label').forEach(el => el.classList.remove('selected'));
+      updateProgress();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    updateProgress();
+  </script>
+</body>
+</html>
