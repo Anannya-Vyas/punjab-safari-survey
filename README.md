@@ -1,4 +1,3 @@
-# 🏞️ Punjab Safari Survey
 
 
 ## 📖 Overview
@@ -15,8 +14,7 @@ This repository hosts a static web page providing a survey for a client related 
 
 ## 🖥️ Screenshots
 
-![Survey Page Screenshot](path-to-screenshot-desktop.png) <!-- TODO: Add a screenshot of the survey page on a desktop -->
-![Survey Page Mobile Screenshot](path-to-screenshot-mobile.png) <!-- TODO: Add a screenshot of the survey page on a mobile device -->
+
 
 ## 🛠️ Tech Stack
 
