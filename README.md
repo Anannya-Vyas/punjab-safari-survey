@@ -1,3 +1,10 @@
+# 🏞️ Punjab Safari Survey
+
+
+**A responsive and user-friendly survey page designed for client feedback and data collection.**
+
+[Live Demo](https://anannya-vyas.github.io/punjab-safari-survey/)
+
 
 
 ## 📖 Overview
@@ -11,9 +18,6 @@ This repository hosts a static web page providing a survey for a client related 
 -   ✍️ **User Input Collection**: Utilizes standard HTML form elements to capture diverse types of user data.
 -   ⚡ **Lightweight & Fast**: Being a static HTML page, it offers quick loading times and minimal resource consumption.
 -   📄 **Client-Specific Content**: Tailored content and questions specifically for the "Punjab Safari" client's needs.
-
-## 🖥️ Screenshots
-
 
 
 ## 🛠️ Tech Stack
